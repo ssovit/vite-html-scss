@@ -1,0 +1,21 @@
+{
+  "name": "boilerplate",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "vite",
+    "build": "vite build"
+  },
+  "keywords": [],
+  "author": "Sovit",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "fast-glob": "^3.3.3",
+    "sass-embedded": "^1.96.0"
+  },
+  "dependencies": {
+    "vite": "^7.2.7"
+  }
+}
