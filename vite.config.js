@@ -1,15 +1,7 @@
 import { defineConfig } from "vite";
 import fg from "fast-glob";
 import path from "path";
-import { createHtmlPlugin } from "vite-plugin-html";
-const noAttr = () => {
-  return {
-    name: "no-attribute",
-    transformIndexHtml(html) {
-      return html.replace(` crossorigin `, " ");
-    }
-  }
-}
+
 export default defineConfig(async () => {
   // Find all HTML files in src/
   const htmlFiles = await fg(["src/**/*.html"]);
@@ -26,14 +18,7 @@ export default defineConfig(async () => {
   return {
     root: "src", // Vite serves from src/
     base: "./",
-    plugins:[createHtmlPlugin({
-        minify: false,
-        inject: {
-          // do not add crossorigin
-          data: {},
-          tags: [],
-        },
-      }),],
+
     build: {
       outDir: "../build", // Build to project-root/dist
       emptyOutDir: true,
